@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant | Menu</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("image/menu-background.mp4") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
+      margin-top: 36px;
+    }
+
+    /* Navbar */
+    .navbar {
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar-brand{
+      color:crimson;
+      font-size: larger;
+    }
+
+    .navbar .nav-link {
+      font-weight: 500;
+      margin-left: 15px;
+      transition: color 0.3s ease-in-out;
+    }
+
+    .navbar .nav-link:hover {
+      color: #ffc107 !important; /* Bootstrap yellow */
+    }
+
+    .navbar .nav-link.active {
+      color: white !important;
+      font-weight: 600;
+    }
+
+    /* Fullscreen Video Background */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Menu Section Styling */
+    .menu-section {
+      padding-top: 120px;
+      padding-bottom: 80px;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .menu-item {
+      text-align: center;
+      color: darkorange;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .menu-item img {
+      width: 100px;
+    }
+
+    .plus {
+      font-size: 15px;
+      background: white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 0;
+      cursor: pointer;
+    }
+
+    footer {
+      background: linear-gradient(to right, #ff4e50, #f9d423);
+      color: white;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+   .py-3 b{
+      color: crimson;
+    }
+
+    /* Scrollable content inside modal */
+    .scroll-content {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .scroll-content li{
+        font-size: large;
+        line-height: 1.6;
+    }
+    .scroll-content h4{
+        color:#ff4e50;
+    }
+    .modal-body img{
+      height: 300px;
+      width: 300px;
+    }
+
+   /* Responsive Adjustments */
+    @media (max-width: 991px) {
+      .navbar .nav-link {
+        margin-left: 0;
+        text-align: center;
+      }
+      }
+
+      .navbar-brand {
+        font-size: 1.1rem;
+      }
+
+  </style>
+</head>
+<body>
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-dark navbar-dark bg-opacity-75">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index1.html"><b>🍴EAT STREET👨‍🍳</b></a>
+    <button class="navbar-toggler text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active text-white" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'about'%}">About</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'menu'%}">Menu</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'contact'%}">Contact</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'book_table'%}">Book</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'login'%}">Login</a></li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Video Background -->
+<video autoplay muted loop class="video-background">
+  <source src="{% static 'image/menu-background.mp4' %}" type="video/mp4">
+</video>
+
+<!-- Menu Section -->
+<section class="menu-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- soup -->
+      <div class="col-7 col-md-3">
+        <div class="menu-item">
+            <img src="{% static 'image/soup-icon.png' %}" alt="Soup and salad icon representing the soup and salad menu category">
+          <p>Soup/Salad</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#soupModal">+</div>
+        </div>
+      </div>
+
+      <!-- starter -->
+      <div class="col-5 col-md-3">
+        <div class="menu-item">
+          <img style="width: 120px;height: 100px;" src="{% static 'image/start-icon-removebg.png' %}" alt="Starters">
+          <p>Starters</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#startersModal">+</div>
+        </div>
+      </div>
+
+      <!-- Main Course -->
+      <div class="col-7 col-md-3">
+        <div class="menu-item">
+            <img src="{% static 'image/maincourse-menu.webp' %}" alt="Main course dishes arranged on a plate, featuring curry, rice, and naan bread in a restaurant setting with warm lighting">
+          <p>Main Course</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#mainCourseModal">+</div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="col-5 col-md-3">
+        <div class="menu-item">
+          <img src="{% static 'image/drink-menu.png' %}" alt="Drinks">
+          <p>Drinks</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#drinksModal">+</div>
+        </div>
+      </div>
+
+      <!-- Naan -->
+      <div class="col-7 col-md-3">
+        <div class="menu-item">
+          <img src="{% static 'image/naan-removebg.png' %}" alt="Naan">
+          <p>Naan/Paratha</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#naansModal">+</div>
+        </div>
+      </div>
+
+      <!-- Rice -->
+      <div class="col-5 col-md-3">
+        <div class="menu-item">
+          <img src="{% static 'image/biryani-removebg.png' %}" alt="rice">
+          <p>Rice/Biryani</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#riceModal">+</div>
+        </div>
+      </div>
+
+      <!-- Noodles -->
+      <div class="col-7 col-md-3">
+        <div class="menu-item">
+          <img src="{% static 'image/noodles-removebg.png' %}" alt="noodels">
+          <p>Noodles</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#noodlesModal">+</div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="col-5 col-md-3">
+        <div class="menu-item">
+          <img src="{% static 'image/menu-dessert.png' %}" alt="Desserts">
+          <p>Desserts</p>
+          <div class="plus" data-bs-toggle="modal" data-bs-target="#dessertsModal">+</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+ <footer class="py-3 text-center">
+<!--  <p>We are always here to <b>SERVE</b> you..</p> -->
+  © 2025 <b>🍴EAT STREET👨‍🍳</b> | All Rights Reserved
+</footer>
+
+<!-- Soup MODAL -->
+<div class="modal fade" id="soupModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🍲SOUP/Salad/Papad</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/tomato-soup-recipe.jpg' %}" class="img-fluid rounded" alt="Soup">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <ul>
+              <h4  style="color: rgb(121, 192, 15);"> <b>Veg Soup</b> </h4>
+              <li>Tamato Soup</li>
+              <li>Veg Corn Soup</li>
+              <li>Veg Hot & Sour Soup</li>
+              <li>Veg Manchow Soup</li>
+              <li>Lemon Coriander soup</li>
+              <li>Veg Mint Leaf Soup</li>
+              <li>Veg Lung Fung Soup</li>
+              <li>Mushroom Soup</li>
+              <li>Veg Continental Soup</li>
+              <li>Veg Tom Yum Soup</li>
+            </ul>
+            <ul>
+              <h4><b>NON-VEG SOUP</b></h4>
+              <li>Chicken Corn Soup</li>
+              <li>Chicken Hot & Sour Soup</li>
+              <li>Chicken Manchow Soup</li>
+              <li>Chicken Lemon Coriander Soup</li>
+              <li>Chicken Lung Fung Soup</li>
+              <li>Chicken Mint Leaf Soup</li>
+              <li>Chicken Continental Soup</li>
+              <li>Chicken Tom Yum Soup</li>
+              <li>Chicken Silver Soup</li>
+            </ul>
+            <ul>
+              <h4 style="color:blueviolet;">Salad</h4>
+              <li>Green Salad</li>
+              <li>Cucumber Salad</li>
+              <li>Mixed Raita</li>
+              <li>Plain Curd</li>
+            </ul>
+            <ul>
+              <h4 style="color:crimson;">Papad</h4>
+              <li>Fried Papad</li>
+              <li>Roasted Papad</li>
+              <li>Masala Papad</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Starters MODAL -->
+<div class="modal fade" id="startersModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🍴 Starters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/veg-starter.jpg' %}" class="img-fluid rounded" alt="Fries">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <ul>
+              <h4 style="color: rgb(121, 192, 15);"><strong>Veg Starters</strong> </h4>
+              <li>Crispy Corn</li>
+              <li>Crispy Veg</li>
+              <li>Veg Munchurian</li>
+              <li>Veg Chilli</li>
+              <li>Veg Gold Coin</li>
+              <li>Big Veg Dry</li>
+              <li>Chilli Gobi</li>
+              <li>Chilli Baby Corn</li>
+              <li>Crispy Baby Corn</li>
+              <li>Baby Corn Majestic</li>
+            </ul>
+            <ul>
+              <h5  style="color: rgb(121, 192, 15);">PANEER</h5>
+              <li>Paneer Manchurian</li>
+              <li>Chilli Paneer</li>
+              <li>Paneer 65</li>
+              <li>Crispy Paneer</li>
+              <li>Schezwan Paneer</li>
+              <li>Paneer 99</li>
+              <li>Pepper Paneer</li>
+              <li>Dragon Paneer</li>
+              <li>Paneer Majestic</li>
+            </ul>
+            <ul>
+              <h5 style="color: rgb(121, 192, 15);">MUSHROOM</h5>
+              <li>Mushroom Munchurian</li>
+              <li>Mushroom Chilli</li>
+              <li>Mushroom 65</li>
+              <li>Pepper Mushroom</li>
+              <li>Mushroom Salt N' pepper</li>
+            </ul>
+            <ul>
+              <h5 style="color: rgb(121, 192, 15);">VEG KABAB</h5>
+              <li>Veg Hara Bhara Kabab</li>
+              <li>Paneer Tikka</li>
+              <li>Pudina Paneer Tikka</li>
+              <li>Ajwaini Paneer Tikka</li>
+              <li>Achari Paneer Tikka</li>
+              <li>Malai Paneer Tikka</li>
+            </ul>
+            <ul>
+              <h4><strong>Non-veg Starters</strong></h4>
+              <br>
+              <h5 style="color:#ff4e50">EGG</h5>
+              <li>Egg Munchurian</li>
+              <li>Chilli Egg</li>
+            </ul>
+            <ul>
+              <h5 style="color: #ff4e50;">CHICKEN(BONE)</h5>
+              <li>Chicken Drum Stick</li>
+              <li>Chicken Lollipop</li>
+              <li>Chicken Munchurian</li>
+              <li>Chilli Chicken</li>
+              <li>Chicken 65</li>
+              <li>Garlic Chicken</li>
+            </ul>
+            <ul>
+              <h5 style="color: #ff4e50;">CHICKEN(BONELESS)</h5>
+              <li>Chicken Munchurian</li>
+              <li>Chilli Chicken</li>
+              <li>Chicken 65</li>
+              <li>Chicken Majestic</li>
+              <li>Chicken 555</li>
+              <li>Lemon Chicken</li>
+              <li>Garlic Chicken</li>
+              <li>Schezwan Chicken</li>
+              <li>Kung Fu Chicken</li>
+              <li>Crispy fried Chicken</li>
+              <li>Star Chicken</li>
+              <li>Pepper Chicken</li>
+              <li>Honey Chicken</li>
+              <li>Dragon Chicken</li>
+              <li>Dice Chicken</li>
+              <li>Taipei Chicken</li>
+              <li>Cashewnut Chicken</li>
+              <li>Chicken Lepop Dar</li>
+              <li>Chicken Non-Veg Platter</li>
+            </ul>
+            <ul>
+              <h5 style="color:#ff4e50;">FISH & PRAWN</h5>
+              <li>Fish Tikka</li>
+              <li>Ajwaini Fish Tikka</li>
+              <li>Achari Fish Tikka</li>
+              <li>Fish Manchurian</li>
+              <li>Chilli Fish</li>
+              <li>Apollo Fish</li>
+              <li>Lemon Fish</li>
+              <li>Garlic Fish</li>
+              <li>Fish Finger</li>
+              <li>Schezwan Fish</li>
+              <li>Prawn Manchurian</li>
+              <li>Chilli Prawn</li>
+              <li>Pepper Prawn</li>
+              <li>Golden Prawn</li>
+              <li>Loose Prawn</li>
+              <li>Prawn 65</li>
+              <li>Schezwan Prawn</li>
+            </ul>
+            <ul>
+              <h5 style="color: #ff4e50;">CHICKEN KABAB</h5>
+              <li>Tangdi Kabab</li>
+              <li>Chicken Tikka</li>
+              <li>Achari Chicken Tikka</li>
+              <li>Lemon Chicken Tikka</li>
+              <li>Lasooni Chicken Tikka</li>
+              <li>Chicken Hariyali Kabab</li>
+              <li>Chicken Kandhari Kabab</li>
+              <li>Ajwaini Chicken Tikka</li>
+              <li>Murgh Banjara Kabab</li>
+              <li>Murgh Moti Tikka</li>
+              <li>Malai Chicken Tikka</li>
+              <li>Mughlai Chicken Tikka</li>
+              <li>Reshmi Kabab</li>
+              <li>Murgh Kalimirch Kabab</li>
+              <li>Tandoori Chicken</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN COURSE MODAL -->
+<div class="modal fade" id="mainCourseModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🍽 Main Course</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/main-course-side.webp' %}" class="img-fluid rounded" alt="Main Course">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <ul>
+                <h4 style="color:rgb(121, 192, 15); ;">VEG-SPECIAL</h4>
+                <li>Dal Fry</li>
+                <li>Dal Tadka</li>
+                <li>Kadai Veg</li>
+                <li>Veg Chatpata</li>
+                <li>Aloo Gobi Masala</li>
+                <li>ALOO Mutter</li>
+                <li>Veg Jaipuri</li>
+                <li>Veg Hyderabadi</li>
+                <li>Veg Kolhapuri</li>
+                <li>Veg Do Payaz</li>
+                <li>Veg Nizami Handi</li>
+                <li>Methi Malai Matar</li>
+                <li>Eat Street Spl Veg Curry</li>
+                <li>Matar Paneer</li>
+                <li>Methi Chaman Haryali</li>
+              </ul>
+              <ul>
+                <h5 style="color:rgb(121, 192, 15);;">PANEER</h5>
+                <li>Kadai Paneer</li>
+                <li>Paneer Do Pyaza</li>
+                <li>Paneer Butter Masala</li>
+                <li>Paneer Chatpata</li>
+                <li>Paneer Punjabi</li>
+                <li>Nawabi Paneer</li>
+                <li>Paneer pasanda</li>
+                <li>Achari Paneer</li>
+                <li>Paneer Jaipuri</li>
+                <li>Paneer Hyderabadi</li>
+                <li>Paneer Mughlai</li>
+                <li>Malai Kofta</li>
+                <li>Malai Matar Paneer</li>
+                <li>Kaju Paneer Masala</li>
+                <li>Paneer Tikka Masala</li>
+              </ul>
+              <ul>
+                <h5 style="color:rgb(121, 192, 15); ;">MUSHROOM</h5>
+                <li>Mushroom Masala</li>
+                <li>Kadai Mushroom</li>
+                <li>Mushroom Do Pyaza</li>
+                <li>Babycorn Mushroom Masala</li>
+                <li>Kaju Mushroom Masala</li>
+                <li>Malai Mushroom Masala</li>
+                <li>Kaju Mushroom Paneer Masala</li>
+              </ul>
+              <ul>
+                <h4>Non-Veg Main-course </h4>
+                <h5 style="color:#ff4e50;">EGG</h5>
+                <li>Egg Masala</li>
+                <li>Kashmiri Egg Masala</li>
+              </ul>
+              <ul>
+                <h5 style="color: #ff4e50;">CHICKEN</h5>
+                <li>Chicken Curry</li>
+                <li>Chicken Masala</li>
+                <li>Kadai Chicken</li>
+                <li>Chicken Do Pyaza</li>
+                <li>Andhra Chicken Curry</li>
+                <li>Chicken Hyderabadi</li>
+                <li>Chicken Fry</li>
+                <li>Achari Chicken</li>
+                <li>Butter Chicken</li>
+                <li>Chicken Kolhapuri</li>
+                <li>Dum Ka Murgh</li>
+                <li>Dhania Murgh</li>
+                <li>Murgh Mirch Masala</li>
+                <li>Murgh Kalimirch</li>
+                <li>Rogani Murgh</li>
+                <li>Chicken Mughlai</li>
+                <li>Afghani Chicken</li>
+                <li>Peshawari Chicken</li>
+                <li>Haryali Murgh Masala</li>
+                <li>Chicken Tikka Masala</li>
+                <li>Punjabi Chicken</li>
+                <li>Methi Malai Chicken</li>
+                <li>Murgh Lababdar</li>
+                <li>Murgh Musallam</li>
+                <li>Chicken Keema Masala</li>
+                <li>Eat Street Spl Chicken</li>
+                <li>Murgh Patiala</li>
+              </ul>
+              <ul>
+                <h5 style="color: #ff4e50;">MUTTON</h5>
+                <li>Mutton Kassa</li>
+                <li>Mutton Roganjosh</li>
+                <li>Mutton Masala</li>
+                <li>Kadai Mutton</li>
+                <li>Mutton Do Pyaza</li> 
+                <li>Achari Mutton</li>
+                <li>Mutton Hyderabadi</li>
+                <li>Andhra Mutton Curry</li>
+                <li>Mutton Kolhapuri</li>
+                <li>Bhuna Mutton</li>
+                <li>Dum Ka Mutton</li>
+                <li>Mutton Keema</li>
+                <li>Mutton Lagaan Masala</li>
+                <li>Mutton Ashiyana</li>
+                <li>Mutton Kalimirch Masala</li>
+                <li>Mutton Nizami Handi</li>
+              </ul>
+              <ul>
+                <h5 style="color: #ff4e50;">FISH</h5>
+                <li>Fish Masala</li>
+                <li>Achari Fish Masala</li>
+                <li>Fish Tikka Masala</li>
+              </ul>
+              <ul>
+                <h5 style="color: #ff4e50;">PRAWN</h5>
+                <li>Prawn Masala</li>
+                <li>Prawn Fry</li>
+                <li>Kadai Prawn</li>
+                <li>Achari Prawn Curry</li>
+                <li>Malai Prawn Masala</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRINKS MODAL -->
+<div class="modal fade" id="drinksModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🥤 Drinks</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/Matka-Dry-Fruit-Lassi.png' %}" class="img-fluid rounded" alt="Drinks">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <h4>Refreshing Beverages</h4>
+            <ul>
+                <li>Water Bottle</li>
+                <li>Plain Cold Drinks</li>
+                <li>Masala Cold Drinks</li>
+                <li>Fresh Lime Soda Sweet</li>
+                <li>Fresh Lime Soda Salt</li>
+                <li>Sweet Lassi</li>
+                <li>Butter Milk</li>
+                <li>Blue Lagoon</li>
+                <li>Strawberry Delight</li>
+                <li>Green Apple Soda</li>
+                <li>Virgin Mojito</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Naan MODAL -->
+<div class="modal fade" id="naansModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🌯 Roti/Paratha/Naan </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/paratha.jpg' %}" class="img-fluid rounded" alt="Wraps">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <ul>
+              <h4><b>Tandoori ROTI|NAAN|PARATHAS</b></h4>
+              <li>Phulka</li>
+              <li>Butter Phulka</li>
+              <li>Tandoori Roti</li>
+              <li>Rumali Roti</li>
+              <li>Plain Naan</li>
+              <li>Butter Rumali Roti</li>
+              <li>Butter Naan</li>
+              <li>Pench Naan</li>
+              <li>Butter Paratha</li>
+              <li>Chatpata Naan</li>
+              <li>Garlic Naan</li>
+              <li>Lacha Paratha</li>
+              <li>Plain Kulcha</li>
+              <li>Aloo Paratha</li>
+              <li>Chatpata Kulcha</li>
+              <li>Masala Kulcha</li>
+              <li>Chicken Keema Naan</li>
+              <li>Mutton Keema Naan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Rice MODAL -->
+<div class="modal fade" id="riceModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🍚 Rice/Fried Rice/Biryani </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/fried-rice.jpg' %}" class="img-fluid rounded" alt="Wraps">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <ul>
+              <h4><b>RICE</b></h4>
+               <li>Steamed Rice</li>
+               <li>Curd Rice</li>
+               <li>Biriyani Rice</li>
+               <li>Lemon Rice</li>
+               <li>Jeera Rice</li>
+               <li>Green Peas Pulao</li>
+               <li>Veg Pulao</li>
+               <li>Cashew Pulao</li>
+            </ul>
+            <ul>
+              <h4><b>VEG FRIED RICE</b></h4>
+              <li>Veg Fried Rice</li>
+              <li>Schezwan Fried Rice</li>
+              <li>Singapore Fried Rice</li>
+              <li>Hong Kong Fried Rice</li>
+              <li>Chilli Garlic Fried Rice</li>
+              <li>Baby Corn Fried Rice</li>
+              <li>Mushroom Fried Rice</li>
+              <li>Crispy Paneer Fried Rice</li>
+              <li>Baby Corn N' Capcicum Fried Rice</li>
+              <li>Mushroom Cashew Fried Rice</li>
+              <li>Tamato Cashew Fried Rice</li>
+              <li>Mushroom Paneer Fried Rice</li>
+              <li>Mixeed Veg Fried Rice</li>
+            </ul>
+            <ul>
+              <h4><b>NON-VEG FRIED RICE</b></h4>
+              <li>Egg Fried Rice</li>
+              <li>Chicken Fried Rice</li>
+              <li>Chicken Hong Kong Fried Rice</li>
+              <li>Chicken Schezwan Fried Rice</li>
+              <li>Chicken Singapore Fried Rice</li>
+              <li>Hakka Chicken Fried Rice</li>
+              <li>Chicken Chilli Garlic Fried Rice</li>
+              <li>Non Veg Mixed Fried Rice</li>
+              <li>Eat Street Spl Fried Rice</li>
+            </ul>
+            <ul>
+              <h4><b>VEG BIRYANI</b></h4>
+              <li>Veg Biryani</li>
+              <li>Paneer Biryani</li>
+              <li>Mushroom Biryani</li>
+            </ul>
+            <ul>
+              <h4><b>NON-VEG BIRYANI</b></h4>
+              <li>Egg Biryani</li>
+              <li>Chicken Dum Biryani</li>
+              <li>Chicken Fry Biryani</li>
+              <li>Eat Street Spl Biryani</li>
+              <li>Chicken Biryani Family Pack</li>
+              <li>Mutton Dum Biryani</li>
+              <li>Mutton Fry Biryani</li>
+              <li>Mutton Spl Biryani</li>
+              <li>Mutton Keema Biryani</li>
+              <li>Mutton Biryani Family Pack</li>
+              <li>Fish Biryani</li>
+              <li>Prawn Biryani</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Noodles MODAL -->
+<div class="modal fade" id="noodlesModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🍜 Noodles</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/Veg-Hakka-Noodles.jpg' %}" class="img-fluid rounded" alt="Desserts">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <!-- <h6>ICE-CREAM</h6> -->
+            <ul>
+              <h4><b>VEG NOODLES</b></h4>
+              <li>Veg Soft Noodles</li>
+              <li>Veg Singapore Noodles</li>
+              <li>Veg Schezwan Noodles</li>
+              <li>Veg Hong Kong Noodles</li>
+              <li>Veg Chilli garlic Noodles</li>
+              <li>Veg Shanghai Noodles</li>
+              <li>Veg Hakka Noodles</li>
+              <li>Chilli Garlic Mushroom Noodles</li>
+              <li>Baby Corn Fried Noodles</li>
+              <li>Paneer Fried Noodles</li>
+              <li>Mushroom Paneer Noodles</li>
+              <li>Veg Mix Soft Noodles</li>
+            </ul>
+            <ul>
+              <h4><b>NON-VEG NOODLES</b></h4>
+              <li>Egg Soft Noodles</li>
+              <li>Chicken Soft Noodles</li>
+              <li>Chicken Hong Kong Noodles</li>
+              <li>Chicken Schezwan Noodles</li>
+              <li>Chicken Singapore Noodles</li>
+              <li>Chicken Shanghai Noodles</li>
+              <li>Chicken Hakka Noodles</li>
+              <li>Chicken Chilli Garlic Noodles</li>
+              <li>Mixed Soft Noodles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- DESSERTS MODAL -->
+<div class="modal fade" id="dessertsModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🍨 Desserts</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Image -->
+          <div class="col-md-5 text-center d-flex align-items-center justify-content-center">
+            <img src="{% static 'image/icecream.jpg' %}" class="img-fluid rounded" alt="Desserts">
+          </div>
+          <!-- Content Scroll -->
+          <div class="col-md-7 scroll-content">
+            <!-- <h6>ICE-CREAM</h6> -->
+            <ul>
+              <h4 style="color: brown;">ICE-CREAM</h4>
+                <li>Vanilla</li>
+                <li>Strawberry</li>
+                <li>Chocolate</li>
+                <li>Butterscotch</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>                            

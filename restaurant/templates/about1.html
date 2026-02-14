@@ -1,0 +1,376 @@
+
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant | About</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url("/static/image/menu-background.mp4") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  backdrop-filter: blur(6px);
+}
+
+.navbar .nav-link {
+  font-weight: 500;
+  margin-left: 15px;
+  transition: color 0.3s ease-in-out;
+}
+
+.navbar .nav-link:hover {
+  color: #ffc107 !important; /* Bootstrap yellow */
+}
+
+.navbar .nav-link.active {
+  color: white !important;
+  font-weight: 600;
+}
+.navbar-brand{
+  color:crimson;
+}
+
+/* About Section */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+section h2 {
+  font-size: 2rem;
+  color: #ffc107;
+}
+
+section p, section li {
+  font-size: 1rem;
+  color: #f8f9fa;
+}
+
+.list-unstyled li {
+  margin-bottom: 8px;
+}
+
+/* About /static/Image */
+img.img-fluid {
+  border-radius: 15px;
+  transition: transform 0.4s ease-in-out;
+}
+
+img.img-fluid:hover {
+  transform: scale(1.05);
+}
+ 
+/* Custom gallery hover effect */
+
+    .gallery-marquee img {
+      width: 220px;
+      height: 150px;
+      object-fit: cover;
+      margin: 0 10px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+    .gallery-marquee img:hover {
+      transform: scale(1.1);
+    }
+
+
+
+/* testimonial */
+    .testimonials {
+      max-width: 100%;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .testimonials h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .testimonial-container {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .testimonial {
+      min-width: 280px;
+      max-width: 300px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-5px);
+    }
+
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #007BFF;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .testimonial h4 {
+      margin: 5px 0 2px;
+      color: #111;
+    }
+
+    /* Hide scrollbar (optional) */
+    .testimonial-container::-webkit-scrollbar {
+      display: none;
+    }
+
+
+
+/* Footer */
+footer {
+  background: linear-gradient(to right, #ff4e50, #f9d423);
+  color: white;
+  text-align: center;
+}
+.py-3 b{
+  color: crimson;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+  .navbar .nav-link {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .col-md-6 img {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  /* section h2 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  section p, section li {
+    font-size: 0.9rem;
+  } */
+
+  footer {
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-dark navbar-dark bg-opacity-75">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index1.html"><b>🍴EAT STREET👨‍🍳</b></a>
+    <button class="navbar-toggler text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" color="white">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active text-white" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'about'%}">About</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'menu'%}">Menu</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'contact'%}">Contact</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'book_table'%}">Book</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="{%url 'login'%}">Login</a></li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- About Section -->
+<section class="py-5" style="margin-top:80px;">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Image -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="{% static 'image/contact-background.jpg'%} " alt="About Us" class="img-fluid rounded shadow">
+      </div>
+      <!-- Content -->
+      <div class="col-md-6 text-white bg-dark bg-opacity-50 p-4 rounded">
+        <h2 class="fw-bold mb-3">Welcome To Our Restaurant</h2>
+        <p>We are passionate about serving delicious and fresh food. Our chefs use high-quality ingredients to bring you meals that taste like home but feel like luxury dining.</p>
+        <p>Whether you're here for a quick bite, a family meal, or a cozy dinner, we’ve got you covered with flavors you’ll love.</p>
+        <ul class="list-unstyled">
+          <li>✔ Fresh Ingredients</li>
+          <li>✔ Cozy Atmosphere</li>
+          <li>✔ Friendly Service</li>
+          <li>✔ Great Value</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Gallery -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">Our Gallery</h2>
+      <div class="overflow-auto border rounded p-3 bg-white">
+      <marquee behavior="alternate" direction="left" scrollamount="6" class="gallery-marquee">
+        <img src="{% static 'image/gallery1.webp'%} " alt="Gallery 1" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery2.webp" alt="Gallery 2" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery3.webp" alt="Gallery 3" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery4.webp" alt="Gallery 4" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery5.webp" alt="Gallery 5" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery6.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery7.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery8.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery9.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery10.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery11.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery12.webp" alt="Gallery 6" style="height: 400px; width: 250px;">
+        <img src="/static/image/gallery13.avif" alt="Gallery 6" style="height: 400px; width: 250px;">
+      </marquee>
+      </div>
+    </div>
+  </section>
+
+
+<!-- testimonial -->
+    <section class="testimonials">
+    <h2>TESTIMONIAL</h2>
+    <div class="testimonial-container">
+      
+      <div class="testimonial">
+        <img src="/static/image/testimonial-1.jpeg" alt="Anita">
+        <p>"Best place for hangout with family and friends. If u r watching for any event then this place having 200 people capacity. Foods are awesome and hospitality wise they are so good."</p>
+        <h4>Sampoorn</h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-2.jpeg" alt="Rahul">
+        <p>"Recommended dishesChicken Lollipop, American Corn Fry"</p>
+        <p>"Recommendation for vegetarians Highly recommend"</p>
+        <h4>Sudipta manna</h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-3.jpeg" alt="Priya">
+        <p>"Great ambience, food's taste was good, well behaved staffServes one of the best biryani in town."</p>
+        <h4>Omm Prakash jena</h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-4.jpeg" alt="Arjun">
+        <p>"Hi how are ya ....Nice ambience food is good and tasty...Moral of story is hey you guys it's a place you should keep in your eatery list."</p>
+        <h4>Sumit Mallick</h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-5.jpeg" alt="Sneha">
+        <p>"Nice ambience... Not crowded... Food taste was also good... Price is reasonable... Seating there will be comfortable for eating... Middle dining tables are ok.."</p>
+        <h4>Ashish panda </h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-6.jpeg" alt="Vikram">
+        <p>"Chicken tikka masala is a must try as it's gravy is too good. Staff are cooperative and polite. Would take approx 500 for 2 persons, I recommend you to visit here.. 👍"</p>
+        <h4>Wahenoor blessy</h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-7.jpeg" alt="Meera">
+        <p>"Ambiance is very good.. Food is tasty.. Price is little higher.. It's located in road side in Nayapalli Jaydev vihar connecting road.. Overall nice"</p>
+        <h4>Soumyajit sahoo</h4>
+      </div>
+      
+      <div class="testimonial">
+        <img src="/static/image/testimonial-8.jpeg" alt="Meera">
+        <p>"Well mannered staff, fast service, great place with good food."</p>
+        <h4>Prabhab Purohit </h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-9.jpeg" alt="Meera">
+        <p>"Food can be more tasty.We ordered veg fried rice, Schezwan chicken noodles & chicken noodles."</p>
+        <h4>Ayesha Mahapatra</h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-10.jpeg" alt="Meera">
+        <p>"I just love the ambition, the food, the environment everything.. I just loved it.. I strongly recommended this restaurant to everyone... ❤️"</p>
+        <h4>Subhasmita </h4>
+      </div>
+
+      <div class="testimonial">
+        <img src="/static/image/testimonial-11.jpeg" alt="Meera">
+        <p>"The ambience of the restaurant was good. Staff behaviour was great and the food quality was also nice."</p>
+        <h4>Rina</h4>
+      </div>
+
+    </div>
+  </section>
+
+
+
+<!-- Footer -->
+<footer class="py-3 text-center">
+  © 2025 <b>🍴EAT STREET👨‍🍳</b> | All Rights Reserved
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
